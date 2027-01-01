@@ -483,7 +483,22 @@ main[data-page="library"] .fx-layer--frost {
    groups in library.astro's right-hand panel. Bake in literals and drop
    the var()/fallback split once picked. */
 .notes-top-banner--kiseki {
-  height: var(--kbg-height, 990px);
+  /* The scene was composed in a 1920px-wide window, and everything below
+     is written so that width reproduces it while other widths scale with
+     it. --kbg-end is where the shortest picture runs out (they're sized in
+     vw, so that depends on width only). When the window is taller than
+     that, the last stretch dissolves into the black instead of stopping
+     on a hard line; the fade grows with the size of the gap, so a window
+     the picture already fills keeps it solid to the bottom. */
+  --kbg-end: calc(var(--kbg-y, 136px) + 41.77vw);
+  --kbg-end-fade: clamp(0px, (100vh - var(--kbg-end)) * 4, 220px);
+  --kbg-end-mask: linear-gradient(
+    to bottom,
+    #000 calc(var(--kbg-end) - var(--kbg-end-fade)),
+    rgb(0 0 0 / 0.5) calc(var(--kbg-end) - var(--kbg-end-fade) * 0.45),
+    transparent var(--kbg-end)
+  );
+  height: max(var(--kbg-height, 990px), var(--kbg-end));
   /* deliberately no background-size here: the sky has to be drawn from
      exactly the same declarations as on every other page, so raising the
      band's height stretches nothing — it just leaves more room under the
@@ -509,6 +524,11 @@ main[data-page="library"] .fx-layer--frost {
   filter: grayscale(var(--kbg-side-grayscale, 10%)) brightness(var(--kbg-side-brightness, 100%))
     contrast(var(--kbg-side-contrast, 100%)) saturate(var(--kbg-side-saturate, 100%))
     hue-rotate(var(--kbg-side-hue, 0deg)) sepia(var(--kbg-side-sepia, 0%));
+}
+
+.kbg-half--left,
+.kbg-half--right {
+  mask-image: var(--kbg-end-mask);
 }
 
 /* a flat wash over each side picture, on top of it but under the
@@ -592,42 +612,30 @@ main[data-page="library"] .fx-layer--frost {
    --kbg-fade-mid bends the falloff by moving the half-way point, which is
    what makes it drop off early and linger, or hold and then go quickly. */
 .kbg-half--leftmid {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    #000 0,
-    #000 var(--kbg-fade-offset, 45px),
-    rgb(0 0 0 / 0.5)
-      calc(var(--kbg-fade-offset, 45px) + var(--kbg-fade, 500px) * var(--kbg-fade-mid, 0.3)),
-    transparent calc(var(--kbg-fade-offset, 45px) + var(--kbg-fade, 500px))
-  );
   mask-image: linear-gradient(
     to right,
     #000 0,
     #000 var(--kbg-fade-offset, 45px),
     rgb(0 0 0 / 0.5)
-      calc(var(--kbg-fade-offset, 45px) + var(--kbg-fade, 500px) * var(--kbg-fade-mid, 0.3)),
-    transparent calc(var(--kbg-fade-offset, 45px) + var(--kbg-fade, 500px))
-  );
+      calc(var(--kbg-fade-offset, 45px) + var(--kbg-fade, min(500px, 26.04vw)) * var(--kbg-fade-mid, 0.3)),
+    transparent calc(var(--kbg-fade-offset, 45px) + var(--kbg-fade, min(500px, 26.04vw)))
+  ),
+    var(--kbg-end-mask);
+  mask-composite: intersect;
 }
 
 /* read right-to-left, so 0 is this box's own right edge */
 .kbg-half--mid {
-  -webkit-mask-image: linear-gradient(
-    to left,
-    #000 0,
-    #000 var(--kbg-fade-offset, 45px),
-    rgb(0 0 0 / 0.5)
-      calc(var(--kbg-fade-offset, 45px) + var(--kbg-fade, 500px) * var(--kbg-fade-mid, 0.3)),
-    transparent calc(var(--kbg-fade-offset, 45px) + var(--kbg-fade, 500px))
-  );
   mask-image: linear-gradient(
     to left,
     #000 0,
     #000 var(--kbg-fade-offset, 45px),
     rgb(0 0 0 / 0.5)
-      calc(var(--kbg-fade-offset, 45px) + var(--kbg-fade, 500px) * var(--kbg-fade-mid, 0.3)),
-    transparent calc(var(--kbg-fade-offset, 45px) + var(--kbg-fade, 500px))
-  );
+      calc(var(--kbg-fade-offset, 45px) + var(--kbg-fade, min(500px, 26.04vw)) * var(--kbg-fade-mid, 0.3)),
+    transparent calc(var(--kbg-fade-offset, 45px) + var(--kbg-fade, min(500px, 26.04vw)))
+  ),
+    var(--kbg-end-mask);
+  mask-composite: intersect;
 }
 
 /* the left picture carrying straight on into the middle: same size, same
@@ -663,9 +671,11 @@ main[data-page="library"] .fx-layer--frost {
 .kbg-half--mid {
   background-image: url("../img/backgrounds/kiseki_bg_mid3.webp");
   background-size: calc(var(--kbg-size-mid, 30) * 1vw) auto;
-  background-position: left var(--kbg-x-mid, 420px) top
+  /* held against the panel's right edge, so a smaller picture doesn't
+     pull away from it and show its own border (420px in at 1920) */
+  background-position: right var(--kbg-x-mid, 1.25vw) top
     calc(
-      var(--kbg-y, 136px) + var(--kbg-y-mid, -7px) -
+      var(--kbg-y, 136px) + var(--kbg-y-mid, -0.365vw) -
         var(--kbg-size-mid, 30) * 1vw * 0.394815
     );
   opacity: var(--kbg-a-mid, 0.15);
@@ -674,9 +684,11 @@ main[data-page="library"] .fx-layer--frost {
 .kbg-half--right {
   background-image: url("../img/backgrounds/kiseki_bg3.webp");
   background-size: calc(var(--kbg-size-right, 60) * 1vw) auto;
-  background-position: left var(--kbg-x-right, -600px) top
+  /* a percentage keeps the same part of the picture in view whatever the
+     strip's width (-600px at 1920), and can never leave a gap */
+  background-position: left var(--kbg-x-right, 84.57%) top
     calc(
-      var(--kbg-y, 136px) + var(--kbg-y-right, -10px) -
+      var(--kbg-y, 136px) + var(--kbg-y-right, -0.521vw) -
         var(--kbg-size-right, 60) * 1vw * 0.197309
     );
   opacity: var(--kbg-a-sides, 0.4);
