@@ -1,17 +1,27 @@
 ---
-import StatsGroup from "./StatsGroup.astro";
-
 export interface Props {
   latest: string;
+  // what that date belongs to; clicking it opens the entry in place
+  title: string;
+  // the entry's own id on this page (see initLatestLink() in main.js)
+  target: string;
+  // the filter tab the entry sits under, on pages that have tabs
+  tab?: string;
 }
 
 // the per-category counts each page used to show above this (13 Reviews,
 // 7 Projects, Posts/Thoughts) are gone — Writing and Library already
 // carry theirs as the filter tabs next to the page title, and Projects
 // didn't need a bare total. Only LATEST is left in the sidebar.
-const { latest } = Astro.props;
+const { latest, title, target, tab } = Astro.props;
 ---
 
 <div class="sidebar-stats">
-  <StatsGroup label="LATEST" items={[{ text: latest }]} />
+  <div class="stats-group">
+    <p class="section-heading stats-group__label">LATEST</p>
+    <button type="button" class="sidebar-latest" data-latest-open={target} data-latest-tab={tab}>
+      <span class="sidebar-latest__title">{title}</span>
+      <span class="sidebar-latest__date">{latest}</span>
+    </button>
+  </div>
 </div>

@@ -519,6 +519,31 @@
     });
   }
 
+  /* The sidebar's LATEST entry: brings the newest item into view and opens
+     it exactly as clicking the item itself would. If a filter tab is
+     currently hiding it, that tab gets switched first. */
+  function initLatestLink() {
+    var link = document.querySelector("[data-latest-open]");
+    if (!link) return;
+
+    link.addEventListener("click", function () {
+      var id = link.dataset.latestOpen;
+      var trigger = document.querySelector(
+        '[data-notes-toggle="' + id + '"], [data-project-open="' + id + '"], [data-grid-card="' + id + '"]'
+      );
+      var item = trigger || document.getElementById(id);
+      if (!item) return;
+
+      if (!item.getClientRects().length && link.dataset.latestTab) {
+        var tab = document.querySelector('[data-filter="' + link.dataset.latestTab + '"]');
+        if (tab) tab.click();
+      }
+
+      if (trigger && trigger.getAttribute("aria-expanded") !== "true") trigger.click();
+      if (!item.dataset.projectOpen) item.scrollIntoView({ block: "center" });
+    });
+  }
+
   /* the sky banner + character art backgrounds are intentionally NOT part
      of any .astro page template. Astro's ClientRouter replaces <body>
      wholesale on every navigation (only re-attaching transition:persist
@@ -762,6 +787,7 @@
     initNotesAccordion();
     initNotesCollapseButtons();
     initProjectModals();
+    initLatestLink();
     syncPersistentBackground();
   });
 })();

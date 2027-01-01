@@ -44,7 +44,7 @@ const issueUnit = (medium) => (medium === "anime" ? "集" : "话");
 
 const items = [...rendered, ...renderedAnimeManga];
 
-const latest = items.reduce((newest, item) => (item.date > newest ? item.date : newest), new Date(0));
+const newest = items.reduce((a, b) => (b.date > a.date ? b : a));
 
 const categoryCounts = items.reduce((counts, item) => {
   counts[item.category] = (counts[item.category] || 0) + 1;
@@ -55,7 +55,12 @@ const categoryFilters = [
   { text: `Games(${categoryCounts.game ?? 0})`, filter: "game" },
   { text: `Other(${categoryCounts.other ?? 0})`, filter: "other" },
 ];
-const libraryStats = { latest: formatDate(latest) };
+const libraryStats = {
+  latest: formatDate(newest.date),
+  title: newest.titleZh || newest.title,
+  target: newest.id,
+  tab: newest.category,
+};
 
 // Other has its own grid + accordion layout (see .library-grid below),
 // so it's a completely separate list from Games' rows rather than one

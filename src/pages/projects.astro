@@ -6,14 +6,6 @@ import { formatDate } from "../utils/formatDate";
 
 const entries = await getCollection("projects");
 
-const latestDate = entries.reduce(
-  (latest, entry) => (entry.data.date > latest ? entry.data.date : latest),
-  entries[0].data.date
-);
-const projectsStats = {
-  latest: formatDate(latestDate),
-};
-
 const rendered = await Promise.all(
   entries.map(async (entry) => {
     const { Content } = await render(entry);
@@ -22,6 +14,13 @@ const rendered = await Promise.all(
     return { entry, Content, id, dateDisplay };
   })
 );
+
+const newest = rendered.reduce((a, b) => (b.entry.data.date > a.entry.data.date ? b : a));
+const projectsStats = {
+  latest: newest.dateDisplay,
+  title: newest.entry.data.title,
+  target: newest.id,
+};
 ---
 
 <InnerLayout

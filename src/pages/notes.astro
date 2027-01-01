@@ -18,10 +18,6 @@ const writingCounts = [
   { text: `Thoughts(${microEntries.length})`, filter: "micro" },
 ];
 
-const writingStats = {
-  latest: formatDate(combined[0].entry.data.date),
-};
-
 const rendered = await Promise.all(
   combined.map(async ({ kind, entry }) => {
     const { Content } = await render(entry);
@@ -35,6 +31,16 @@ const rendered = await Promise.all(
     return { kind, entry, Content, expandId, dateDisplay, dateAttr };
   })
 );
+
+// Thoughts have no title of their own, so they go by what the Calendar
+// calls them
+const newest = rendered[0];
+const writingStats = {
+  latest: newest.dateDisplay,
+  title: newest.kind === "article" ? newest.entry.data.title : "随手记",
+  target: newest.expandId,
+  tab: newest.kind,
+};
 ---
 
 <InnerLayout
@@ -51,7 +57,7 @@ const rendered = await Promise.all(
   <div class="notes-list" id="notes-list">
     {rendered.map(({ kind, entry, Content, expandId, dateDisplay, dateAttr }) =>
       kind === "micro" ? (
-        <div class="notes-micro-item" data-kind={kind} data-date={dateAttr}>
+        <div class="notes-micro-item" id={expandId} data-kind={kind} data-date={dateAttr}>
           <div class="notes-micro-main">
             <span class="notes-micro-date">{dateDisplay}</span>
             <div class="notes-micro-body article-body">

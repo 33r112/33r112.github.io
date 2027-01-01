@@ -470,6 +470,10 @@ main[data-page="library"] .fx-layer--frost {
   background-repeat: round no-repeat;
   background-position: top center;
   background-size: auto 660px;
+  /* on scaled displays the very last pixel row picks up a sliver of the
+     picture's bright top edge, drawing a faint line across the page where
+     the banner ends; the picture is already black there, so trim it */
+  clip-path: inset(0 0 2px);
 }
 
 /* decorative character art flanking the content, vertically centered */
@@ -499,6 +503,7 @@ main[data-page="library"] .fx-layer--frost {
     transparent var(--kbg-end)
   );
   height: max(var(--kbg-height, 990px), var(--kbg-end));
+  clip-path: none;
   /* deliberately no background-size here: the sky has to be drawn from
      exactly the same declarations as on every other page, so raising the
      band's height stretches nothing — it just leaves more room under the
@@ -791,6 +796,40 @@ main[data-page="library"] .fx-layer--frost {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+}
+
+.sidebar-latest {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+
+.sidebar-latest__title,
+.sidebar-latest__date {
+  display: block;
+}
+
+.sidebar-latest__title {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.sidebar-latest:hover .sidebar-latest__title,
+.sidebar-latest:focus-visible .sidebar-latest__title {
+  color: var(--accent);
+}
+
+.sidebar-latest__date {
+  margin-block-start: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
 }
 
 .stats-group {
@@ -1694,8 +1733,8 @@ main[data-page="library"] .fx-layer--frost {
 
 .project-row__desc {
   margin-block-start: var(--space-1);
-  font-size: var(--text-sm);
-  color: var(--text-muted);
+  font-size: 0.875rem;
+  color: var(--text-soft);
 }
 
 /* the detail popup itself — a native <dialog>, opened via showModal() so
@@ -1998,8 +2037,8 @@ img.project-screenshot {
 
 .notes-row__desc {
   margin-block-start: var(--space-1);
-  font-size: var(--text-sm);
-  color: var(--text-muted);
+  font-size: 0.9375rem;
+  color: var(--text-soft);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
