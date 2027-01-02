@@ -2175,17 +2175,12 @@ img.project-screenshot {
 }
 
 /* tighter than a full article's .article-body — a couple of sentences
-   don't need the same generous margins/line-height a long piece does */
+   don't need the same generous margins/line-height a long piece does.
+   Justified, so the text's right edge runs straight down in line with the
+   date's and stays clear of the avatar beside it. */
 .notes-micro-body {
   line-height: var(--leading-snug);
-  /* .notes-micro-item reserves a thumbnail-width strip on the right so
-     the date lines up with a normal blog row's date (see that rule) —
-     that strip is otherwise empty space, so let the body text alone
-     (not .notes-micro-date, which must stay put) push into part of it
-     for a bit more room to wrap, rather than stranding a couple of
-     trailing characters on their own line. Approximate, not measured
-     against a specific browser — nudge this if a line still runs short. */
-  margin-inline-end: -40px;
+  text-align: justify;
 }
 
 .notes-micro-body p {
