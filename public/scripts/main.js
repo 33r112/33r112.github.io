@@ -3,6 +3,26 @@
 
   var root = document.documentElement;
 
+  // This file runs once per visit and then stays through every page
+  // switch. If the site is updated while a tab is open, a switch can bring
+  // in a page made for another version of it; running both would lay a
+  // second background over the first. So each switch checks that the next
+  // page wants this same version, and otherwise loads it from scratch.
+  var ownAddress = document.currentScript.getAttribute("src");
+  document.addEventListener("astro:before-preparation", function (event) {
+    var load = event.loader;
+    event.loader = async function () {
+      await load();
+      var next = event.newDocument.querySelector('script[src^="/scripts/main.js"]');
+      if (next && next.getAttribute("src") !== ownAddress) event.preventDefault();
+    };
+  });
+  // the same, for a tab still running a version from before that check
+  if (document.querySelector(".notes-top-banner")) {
+    location.reload();
+    return;
+  }
+
   /* small always-on local-time text in the corner of the home status row */
   function initClock() {
     var el = document.querySelector("[data-clock]");
