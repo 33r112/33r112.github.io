@@ -2,7 +2,7 @@
 import InnerLayout from "../layouts/InnerLayout.astro";
 import StatsGroup from "../components/StatsGroup.astro";
 import { getCollection, render } from "astro:content";
-import { formatDate } from "../utils/formatDate";
+import { entryDay, formatDate } from "../utils/formatDate";
 
 const noteEntries = await getCollection("posts");
 const microEntries = await getCollection("thoughts");
@@ -23,11 +23,8 @@ const rendered = await Promise.all(
     const { Content } = await render(entry);
     const slug = entry.id.replace(/[^a-zA-Z0-9_-]/g, "-");
     const expandId = `notes-expand-${slug}`;
-    const d = entry.data.date;
-    const dateDisplay = formatDate(d);
-    const dateAttr = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(
-      d.getUTCDate()
-    ).padStart(2, "0")}`;
+    const dateDisplay = formatDate(entry);
+    const dateAttr = entryDay(entry);
     return { kind, entry, Content, expandId, dateDisplay, dateAttr };
   })
 );

@@ -1,19 +1,5 @@
 /* THREAD 33 — components: nav, home hero/status, recently added grid, project, notes */
 
-/* ---- utility ---- */
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 .section-heading {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
@@ -33,17 +19,15 @@
 }
 
 /* Library/Projects/Notes show a wordmark image here instead of plain
-   text. Size/position are still being tuned via test sliders — see
-   the 标题图片 group in notes.astro's left panel — hence the split;
-   bake in literal values and remove that once picked. */
+   text. */
 .page-title img {
   /* block, not inline (the default for an img inside an h1) — inline
      leaves a few px of line-height slop under the image that would throw
      off .sidebar-col--titled's height-matching calc below */
   display: block;
-  height: var(--page-title-img-height, 150px);
+  height: 150px;
   width: auto;
-  transform: translate(var(--page-title-img-x, 0px), var(--page-title-img-y, 0px));
+  transform: translate(0px, 0px);
 }
 
 /* .main-col's flex gap (--space-8) is too wide specifically between the
@@ -61,12 +45,12 @@
    matches the same (image height + .page-title + *'s gap) that content
    sits at. Not applied on About, which has no wordmark image. */
 .sidebar-col--titled {
-  margin-block-start: calc(var(--page-title-img-height, 150px) + var(--space-5));
+  margin-block-start: calc(150px + var(--space-5));
   /* the sticky offset has to match that push-down as well as .shell's
      padding, otherwise the column scrolls all the way up to the smaller
      offset before catching — which is exactly the bit of travel that
      made the nav look like it still moved */
-  top: calc(var(--space-7) + var(--page-title-img-height, 150px) + var(--space-5));
+  top: calc(var(--space-7) + 150px + var(--space-5));
 }
 
 /* corner-bracket hover mark — the site's signature hover state */
@@ -168,7 +152,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: var(--panel-shadow-reach, 200px);
+  width: 200px;
   pointer-events: none;
   z-index: -1;
 }
@@ -200,67 +184,67 @@
   right: 100%;
   background: linear-gradient(
     to left,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        var(--panel-shadow-a, 0.4))
+    rgb(0 0 0 /
+        0.4)
       0,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.9928, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.9928, (1 + 5 * 2))))
       5.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.972, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.972, (1 + 5 * 2))))
       10.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.9393, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.9393, (1 + 5 * 2))))
       15.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.896, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.896, (1 + 5 * 2))))
       20.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.8438, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.8438, (1 + 5 * 2))))
       25.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.784, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.784, (1 + 5 * 2))))
       30.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.7183, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.7183, (1 + 5 * 2))))
       35.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.648, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.648, (1 + 5 * 2))))
       40.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.5747, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.5747, (1 + 5 * 2))))
       45.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.5, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.5, (1 + 5 * 2))))
       50.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.4252, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.4252, (1 + 5 * 2))))
       55.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.352, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.352, (1 + 5 * 2))))
       60.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.2818, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.2818, (1 + 5 * 2))))
       65.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.216, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.216, (1 + 5 * 2))))
       70.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.1562, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.1562, (1 + 5 * 2))))
       75.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.104, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.104, (1 + 5 * 2))))
       80.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.0607, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.0607, (1 + 5 * 2))))
       85.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.028, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.028, (1 + 5 * 2))))
       90.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.0073, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.0073, (1 + 5 * 2))))
       95.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) / 0)
+    rgb(0 0 0 / 0)
       100%
   );
 }
@@ -269,67 +253,67 @@
   left: 100%;
   background: linear-gradient(
     to right,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        var(--panel-shadow-a, 0.4))
+    rgb(0 0 0 /
+        0.4)
       0,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.9928, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.9928, (1 + 5 * 2))))
       5.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.972, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.972, (1 + 5 * 2))))
       10.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.9393, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.9393, (1 + 5 * 2))))
       15.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.896, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.896, (1 + 5 * 2))))
       20.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.8438, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.8438, (1 + 5 * 2))))
       25.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.784, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.784, (1 + 5 * 2))))
       30.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.7183, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.7183, (1 + 5 * 2))))
       35.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.648, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.648, (1 + 5 * 2))))
       40.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.5747, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.5747, (1 + 5 * 2))))
       45.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.5, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.5, (1 + 5 * 2))))
       50.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.4252, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.4252, (1 + 5 * 2))))
       55.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.352, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.352, (1 + 5 * 2))))
       60.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.2818, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.2818, (1 + 5 * 2))))
       65.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.216, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.216, (1 + 5 * 2))))
       70.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.1562, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.1562, (1 + 5 * 2))))
       75.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.104, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.104, (1 + 5 * 2))))
       80.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.0607, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.0607, (1 + 5 * 2))))
       85.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.028, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.028, (1 + 5 * 2))))
       90.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) /
-        calc(var(--panel-shadow-a, 0.4) * pow(0.0073, (1 + var(--panel-shadow-curve, 5) * 2))))
+    rgb(0 0 0 /
+        calc(0.4 * pow(0.0073, (1 + 5 * 2))))
       95.0%,
-    rgb(var(--panel-shadow-r, 0) var(--panel-shadow-g, 0) var(--panel-shadow-b, 0) / 0)
+    rgb(0 0 0 / 0)
       100%
   );
 }
@@ -383,21 +367,6 @@
   z-index: 10;
 }
 
-/* temporary: blur/brightness/contrast/saturation sliders (see .fx-test's
-   毛玻璃参数 group) drive these — backdrop-filter takes a whole list of
-   functions, not just blur, so the frost can also lighten/deepen or
-   drain the color out of whatever shows through. Bake in literal values
-   and remove the var()/fallback split once picked. */
-/* temporary: blur/brightness/contrast/saturation sliders (see .fx-test's
-   毛玻璃参数 group) drive these — backdrop-filter takes a whole list of
-   functions, not just blur, so the frost can also lighten/deepen or
-   drain the color out of whatever shows through. Bake in literal values
-   and remove the var()/fallback split once picked. */
-/* temporary: blur/brightness/contrast/saturation sliders (see .fx-test's
-   毛玻璃参数 group) drive these — backdrop-filter takes a whole list of
-   functions, not just blur, so the frost can also lighten/deepen or
-   drain the color out of whatever shows through. Bake in literal values
-   and remove the var()/fallback split once picked. */
 /* Two separate frosts. Writing and Projects keep the settled values as
    literals, while Reviews runs its own set — what the frost drains the
    colour out of there is that page's own background art, which is a
@@ -483,9 +452,7 @@ main[data-page="library"] .fx-layer--frost {
    is skipped rather than covered: mentally cut the panel out and the two
    halves join up into one continuous picture, with the old sky showing
    through the gap the panel leaves. initKisekiSplit() measures the panel
-   and sizes/offsets the halves; everything else is driven by the 页面背景
-   groups in library.astro's right-hand panel. Bake in literals and drop
-   the var()/fallback split once picked. */
+   and sizes/offsets the halves. */
 .notes-top-banner--kiseki {
   /* The scene was composed in a 1920px-wide window, and everything below
      is written so that width reproduces it while other widths scale with
@@ -494,7 +461,7 @@ main[data-page="library"] .fx-layer--frost {
      that, the last stretch dissolves into the black instead of stopping
      on a hard line; the fade grows with the size of the gap, so a window
      the picture already fills keeps it solid to the bottom. */
-  --kbg-end: calc(var(--kbg-y, 136px) + 41.77vw);
+  --kbg-end: calc(136px + 41.77vw);
   --kbg-end-fade: clamp(0px, (100vh - var(--kbg-end)) * 4, 220px);
   --kbg-end-mask: linear-gradient(
     to bottom,
@@ -502,7 +469,7 @@ main[data-page="library"] .fx-layer--frost {
     rgb(0 0 0 / 0.5) calc(var(--kbg-end) - var(--kbg-end-fade) * 0.45),
     transparent var(--kbg-end)
   );
-  height: max(var(--kbg-height, 990px), var(--kbg-end));
+  height: max(990px, var(--kbg-end));
   clip-path: none;
   /* deliberately no background-size here: the sky has to be drawn from
      exactly the same declarations as on every other page, so raising the
@@ -516,9 +483,9 @@ main[data-page="library"] .fx-layer--frost {
   top: 0;
   bottom: 0;
   background-repeat: no-repeat;
-  filter: grayscale(var(--kbg-grayscale, 0%)) brightness(var(--kbg-brightness, 90%))
-    contrast(var(--kbg-contrast, 90%)) saturate(var(--kbg-saturate, 90%))
-    hue-rotate(var(--kbg-hue, 0deg)) sepia(var(--kbg-sepia, 0%));
+  filter: grayscale(0%) brightness(90%)
+    contrast(90%) saturate(90%)
+    hue-rotate(0deg) sepia(0%);
 }
 
 /* the two side pictures run their own colour chain, tuned as a pair —
@@ -526,9 +493,9 @@ main[data-page="library"] .fx-layer--frost {
    a different problem from what flanks it */
 .kbg-half--left,
 .kbg-half--right {
-  filter: grayscale(var(--kbg-side-grayscale, 10%)) brightness(var(--kbg-side-brightness, 100%))
-    contrast(var(--kbg-side-contrast, 100%)) saturate(var(--kbg-side-saturate, 100%))
-    hue-rotate(var(--kbg-side-hue, 0deg)) sepia(var(--kbg-side-sepia, 0%));
+  filter: grayscale(10%) brightness(100%)
+    contrast(100%) saturate(100%)
+    hue-rotate(0deg) sepia(0%);
 }
 
 .kbg-half--left,
@@ -545,7 +512,7 @@ main[data-page="library"] .fx-layer--frost {
   bottom: 0;
   pointer-events: none;
   background: rgb(
-    var(--sidetint-r, 0) var(--sidetint-g, 0) var(--sidetint-b, 0) / var(--sidetint-a, 0.1)
+    0 0 0 / 0.1
   );
 }
 
@@ -568,7 +535,7 @@ main[data-page="library"] .fx-layer--frost {
   bottom: 0;
   pointer-events: none;
   background: rgb(
-    var(--midbase-r, 0) var(--midbase-g, 0) var(--midbase-b, 0) / var(--midbase-a, 0)
+    0 0 0 / 0
   );
 }
 
@@ -587,7 +554,7 @@ main[data-page="library"] .fx-layer--frost {
   bottom: 0;
   pointer-events: none;
   background: rgb(
-    var(--midtint-r, 0) var(--midtint-g, 0) var(--midtint-b, 0) / var(--midtint-a, 0)
+    0 0 0 / 0
   );
 }
 
@@ -620,10 +587,10 @@ main[data-page="library"] .fx-layer--frost {
   mask-image: linear-gradient(
     to right,
     #000 0,
-    #000 var(--kbg-fade-offset, 45px),
+    #000 45px,
     rgb(0 0 0 / 0.5)
-      calc(var(--kbg-fade-offset, 45px) + var(--kbg-fade, min(500px, 26.04vw)) * var(--kbg-fade-mid, 0.3)),
-    transparent calc(var(--kbg-fade-offset, 45px) + var(--kbg-fade, min(500px, 26.04vw)))
+      calc(45px + min(500px, 26.04vw) * 0.3),
+    transparent calc(45px + min(500px, 26.04vw))
   ),
     var(--kbg-end-mask);
   mask-composite: intersect;
@@ -634,10 +601,10 @@ main[data-page="library"] .fx-layer--frost {
   mask-image: linear-gradient(
     to left,
     #000 0,
-    #000 var(--kbg-fade-offset, 45px),
+    #000 45px,
     rgb(0 0 0 / 0.5)
-      calc(var(--kbg-fade-offset, 45px) + var(--kbg-fade, min(500px, 26.04vw)) * var(--kbg-fade-mid, 0.3)),
-    transparent calc(var(--kbg-fade-offset, 45px) + var(--kbg-fade, min(500px, 26.04vw)))
+      calc(45px + min(500px, 26.04vw) * 0.3),
+    transparent calc(45px + min(500px, 26.04vw))
   ),
     var(--kbg-end-mask);
   mask-composite: intersect;
@@ -652,51 +619,51 @@ main[data-page="library"] .fx-layer--frost {
    screen's), which is what keeps the two aligned. */
 .kbg-half--leftmid {
   background-image: url("../img/backgrounds/kiseki_bg_empty3.webp");
-  background-size: calc(var(--kbg-size-left, 66) * 1vw) auto;
+  background-size: calc(66 * 1vw) auto;
   background-position: left
-    calc(var(--kbg-x-left, -2px) + var(--kbg-box-shift, 0px)) top
+    calc(-2px + var(--kbg-box-shift, 0px)) top
     calc(
-      var(--kbg-y, 136px) + var(--kbg-y-left, 0px) -
-        var(--kbg-size-left, 66) * 1vw * 0.175733
+      136px + 0px -
+        66 * 1vw * 0.175733
     );
-  opacity: var(--kbg-a-mid, 0.15);
+  opacity: 0.15;
 }
 
 .kbg-half--left {
   background-image: url("../img/backgrounds/kiseki_bg_empty3.webp");
-  background-size: calc(var(--kbg-size-left, 66) * 1vw) auto;
-  background-position: left var(--kbg-x-left, -2px) top
+  background-size: calc(66 * 1vw) auto;
+  background-position: left -2px top
     calc(
-      var(--kbg-y, 136px) + var(--kbg-y-left, 0px) -
-        var(--kbg-size-left, 66) * 1vw * 0.175733
+      136px + 0px -
+        66 * 1vw * 0.175733
     );
-  opacity: var(--kbg-a-sides, 0.4);
+  opacity: 0.4;
 }
 
 .kbg-half--mid {
   background-image: url("../img/backgrounds/kiseki_bg_mid3.webp");
-  background-size: calc(var(--kbg-size-mid, 30) * 1vw) auto;
+  background-size: calc(30 * 1vw) auto;
   /* held against the panel's right edge, so a smaller picture doesn't
      pull away from it and show its own border (420px in at 1920) */
-  background-position: right var(--kbg-x-mid, 1.25vw) top
+  background-position: right 1.25vw top
     calc(
-      var(--kbg-y, 136px) + var(--kbg-y-mid, -0.365vw) -
-        var(--kbg-size-mid, 30) * 1vw * 0.394815
+      136px + -0.365vw -
+        30 * 1vw * 0.394815
     );
-  opacity: var(--kbg-a-mid, 0.15);
+  opacity: 0.15;
 }
 
 .kbg-half--right {
   background-image: url("../img/backgrounds/kiseki_bg3.webp");
-  background-size: calc(var(--kbg-size-right, 60) * 1vw) auto;
+  background-size: calc(60 * 1vw) auto;
   /* a percentage keeps the same part of the picture in view whatever the
      strip's width (-600px at 1920), and can never leave a gap */
-  background-position: left var(--kbg-x-right, 84.57%) top
+  background-position: left 84.57% top
     calc(
-      var(--kbg-y, 136px) + var(--kbg-y-right, -0.521vw) -
-        var(--kbg-size-right, 60) * 1vw * 0.197309
+      136px + -0.521vw -
+        60 * 1vw * 0.197309
     );
-  opacity: var(--kbg-a-sides, 0.4);
+  opacity: 0.4;
 }
 
 .notes-top-banner--kiseki::after {
@@ -707,13 +674,13 @@ main[data-page="library"] .fx-layer--frost {
   background:
     linear-gradient(
       180deg,
-      rgb(var(--kbg-grad-start-r, 0) var(--kbg-grad-start-g, 0) var(--kbg-grad-start-b, 0) /
-          var(--kbg-grad-start-a, 0)),
-      rgb(var(--kbg-grad-end-r, 0) var(--kbg-grad-end-g, 0) var(--kbg-grad-end-b, 0) /
-          var(--kbg-grad-end-a, 0))
-        var(--kbg-grad-pos, 0%)
+      rgb(0 0 0 /
+          0),
+      rgb(0 0 0 /
+          0)
+        0%
     ),
-    rgb(var(--kbg-tint-r, 0) var(--kbg-tint-g, 0) var(--kbg-tint-b, 0) / var(--kbg-tint-a, 0));
+    rgb(0 0 0 / 0);
 }
 
 .notes-char-bg {
@@ -759,32 +726,6 @@ main[data-page="library"] .fx-layer--frost {
   background-image: url("../img/backgrounds/homura.webp");
   right: -1rem;
   transform: translateY(calc(-50% + -90px)) scale(2.45);
-}
-
-.notes-bg-ascii {
-  position: fixed;
-  bottom: 0;
-  right: 0;
-  z-index: -1;
-  margin: 0;
-  padding: 0;
-  font-family: var(--font-mono);
-  font-size: 4px;
-  line-height: 1;
-  color: var(--text-muted);
-  opacity: 0.5;
-  white-space: pre;
-  pointer-events: none;
-  user-select: none;
-}
-
-.notes-bg-ascii-left {
-  right: auto;
-  left: 0;
-}
-
-.notes-bg-ascii.is-mirrored {
-  transform: scaleX(-1);
 }
 
 /* ---- stats group: post/review/project counts + latest date. Used both
@@ -1042,10 +983,7 @@ main[data-page="library"] .fx-layer--frost {
 
 /* two-frame pixel sprite above the sidebar nav. The sheet is 48x32 —
    two 24x32 frames side by side — stepped through with steps(2) rather
-   than being an actual GIF, so the frame rate is controllable from CSS.
-   temporary: scale/position/speed sliders (see .sleep-anim-test) drive
-   these; bake in literal values and remove the var()/fallback split
-   once picked. */
+   than being an actual GIF, so the frame rate is controllable from CSS. */
 /* absolutely positioned, so scaling or moving it never pushes the nav
    links below it around — the sidebar's own layout stays exactly as it
    was before this was added */
@@ -1054,43 +992,38 @@ main[data-page="library"] .fx-layer--frost {
    animates frames. 007 (looking away) is the resting state; a click
    turns her to face front (015) for --portrait-hold, then she turns
    back, and further clicks are ignored until --portrait-cooldown has
-   passed on top of that. Both timings are read by initNavPortrait().
-   temporary: size/position/filter sliders (the 导航栏立绘 group in
-   library.astro's panel) drive these — bake in literal values and
-   remove the var()/fallback split once picked. */
+   passed on top of that. Both timings are read by initNavPortrait(). */
 /* The emote that pops up beside the Library portrait when she's
    clicked. One 8x8 sheet of 64px cells; only its second row is used, and
    that row reads as four two-frame loops — note, heart, cross-eyes,
    scribble — so --emote-col picks which pair (0, 2, 4 or 6) and the
-   keyframes below step across the two cells from there. temporary:
-   size/position/speed sliders (the 导航栏立绘 group in library.astro's
-   panel) drive these. */
+   keyframes below step across the two cells from there. */
 .nav-emote {
   display: none;
   position: absolute;
   top: 0;
   left: 0;
-  width: var(--emote-size, 35px);
-  height: var(--emote-size, 35px);
-  transform: translate(var(--emote-x, 160px), var(--emote-y, -90px));
+  width: 35px;
+  height: 35px;
+  transform: translate(160px, -90px);
   pointer-events: none;
   background-image: url("../img/portraits/c_emotio.png");
-  background-size: calc(var(--emote-size, 35px) * 8) calc(var(--emote-size, 35px) * 8);
+  background-size: calc(35px * 8) calc(35px * 8);
   /* row 2 of 8 */
-  background-position-y: calc(var(--emote-size, 35px) * -1);
+  background-position-y: calc(35px * -1);
 }
 
 .nav-emote.is-visible {
   display: block;
-  animation: nav-emote var(--emote-speed, 1000ms) steps(2) infinite;
+  animation: nav-emote 1000ms steps(2) infinite;
 }
 
 @keyframes nav-emote {
   from {
-    background-position-x: calc(var(--emote-col, 0) * var(--emote-size, 35px) * -1);
+    background-position-x: calc(var(--emote-col, 0) * 35px * -1);
   }
   to {
-    background-position-x: calc((var(--emote-col, 0) + 2) * var(--emote-size, 35px) * -1);
+    background-position-x: calc((var(--emote-col, 0) + 2) * 35px * -1);
   }
 }
 
@@ -1098,9 +1031,9 @@ main[data-page="library"] .fx-layer--frost {
   position: absolute;
   top: 0;
   left: 0;
-  width: var(--portrait-size, 120px);
-  height: var(--portrait-size, 120px);
-  transform: translate(var(--portrait-x, 120px), var(--portrait-y, -90px));
+  width: 120px;
+  height: 120px;
+  transform: translate(120px, -90px);
   background-image: url("../img/portraits/ch00202_007.png");
   background-size: 100% 100%;
   background-repeat: no-repeat;
@@ -1113,26 +1046,26 @@ main[data-page="library"] .fx-layer--frost {
      cursor: pointer above then only ever shows over the drawing itself,
      since a pointer-events: none element hands the cursor off too. */
   pointer-events: none;
-  opacity: var(--portrait-a, 1);
+  opacity: 1;
   /* the outline traces the drawing itself, not the square it sits in —
      drop-shadow reads the image's own transparency, so it hugs the hair,
      the weapon and everything else the silhouette does, and the empty
      margin around her stays empty. Four of them chained (each casting
      from the previous one's result) is what fills the diagonals in. */
   --portrait-outline: rgb(
-    var(--portrait-outline-r, 0) var(--portrait-outline-g, 0) var(--portrait-outline-b, 0) /
-      var(--portrait-outline-a, 1)
+    0 0 0 /
+      1
   );
   /* same color filters as .sleep-anim__sprite and the avatars, so all
      three read at the same brightness — outline last, so the color
      chain never tints it */
-  filter: grayscale(var(--portrait-grayscale, 0%)) brightness(var(--portrait-brightness, 90%))
-    contrast(var(--portrait-contrast, 100%)) saturate(var(--portrait-saturate, 100%))
-    hue-rotate(var(--portrait-hue, 0deg)) sepia(var(--portrait-sepia, 0%))
-    drop-shadow(var(--portrait-outline-w, 1px) 0 0 var(--portrait-outline))
-    drop-shadow(calc(var(--portrait-outline-w, 1px) * -1) 0 0 var(--portrait-outline))
-    drop-shadow(0 var(--portrait-outline-w, 1px) 0 var(--portrait-outline))
-    drop-shadow(0 calc(var(--portrait-outline-w, 1px) * -1) 0 var(--portrait-outline));
+  filter: grayscale(0%) brightness(90%)
+    contrast(100%) saturate(100%)
+    hue-rotate(0deg) sepia(0%)
+    drop-shadow(1px 0 0 var(--portrait-outline))
+    drop-shadow(calc(1px * -1) 0 0 var(--portrait-outline))
+    drop-shadow(0 1px 0 var(--portrait-outline))
+    drop-shadow(0 calc(1px * -1) 0 var(--portrait-outline));
 }
 
 .nav-portrait.is-front {
@@ -1143,9 +1076,9 @@ main[data-page="library"] .fx-layer--frost {
   position: absolute;
   top: 0;
   left: 0;
-  width: calc(24px * var(--sleep-scale, 2));
-  height: calc(32px * var(--sleep-scale, 2));
-  transform: translate(var(--sleep-x, 150px), var(--sleep-y, -39px));
+  width: calc(24px * 2);
+  height: calc(32px * 2);
+  transform: translate(150px, -39px);
   pointer-events: none;
 }
 
@@ -1156,18 +1089,17 @@ main[data-page="library"] .fx-layer--frost {
 .sleep-anim__sprite {
   width: 24px;
   height: 32px;
-  transform: scale(var(--sleep-scale, 2));
+  transform: scale(2);
   transform-origin: top left;
   background-image: url("../img/sleep-anim.png");
   background-size: 48px 32px;
   image-rendering: pixelated;
-  /* temporary: the 导航栏动画 group's filter sliders drive these — same
-     chain the avatar thumbnails use, so the two stay comparable */
-  opacity: var(--sleep-a, 0.8);
-  filter: grayscale(var(--sleep-grayscale, 0%)) brightness(var(--sleep-brightness, 80%))
-    contrast(var(--sleep-contrast, 100%)) saturate(var(--sleep-saturate, 100%))
-    hue-rotate(var(--sleep-hue, 0deg)) sepia(var(--sleep-sepia, 0%));
-  animation: sleep-anim var(--sleep-speed, 2000ms) steps(2) infinite;
+  /* same chain the avatar thumbnails use, so the two stay comparable */
+  opacity: 0.8;
+  filter: grayscale(0%) brightness(80%)
+    contrast(100%) saturate(100%)
+    hue-rotate(0deg) sepia(0%);
+  animation: sleep-anim 2000ms steps(2) infinite;
 }
 
 @keyframes sleep-anim {
@@ -1189,19 +1121,19 @@ main[data-page="library"] .fx-layer--frost {
 /* the frame is an inset box-shadow, not a border, so changing its width
    never reflows anything — a border's width is part of the box model
    and would push the element's own size (and everything after it)
-   around as the width slider moves */
+   around */
 .home-nav-vertical__link {
   display: block;
   padding: var(--space-2) var(--space-3);
-  box-shadow: inset 0 0 0 var(--nav-border-w, 2px)
+  box-shadow: inset 0 0 0 2px
     rgb(
-      var(--nav-border-r, 0) var(--nav-border-g, 0) var(--nav-border-b, 0) /
-        var(--nav-border-a, 0.5)
+      0 0 0 /
+        0.5
     );
   /* holds the 1px the real border used to occupy, so the button's outer
      size is unchanged from before the switch to box-shadow */
   border: 1px solid transparent;
-  border-radius: var(--nav-radius, 4px);
+  border-radius: 4px;
   background: var(--bg-raised);
   font-family: var(--font-mono);
   letter-spacing: 0.04em;
@@ -1222,7 +1154,7 @@ main[data-page="library"] .fx-layer--frost {
   background: linear-gradient(
     180deg,
     rgba(110, 123, 145, 0.1),
-    var(--bg-raised) var(--notes-tint-spread, 35%)
+    var(--bg-raised) 35%
   );
 }
 
@@ -1261,77 +1193,6 @@ main[data-page="library"] .fx-layer--frost {
   min-height: 64px;
 }
 
-/* ---- recently added grid (the Library page's cover grid) ---- */
-
-.recent-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(clamp(120px, 18vw, 160px), 1fr));
-  gap: var(--space-5) var(--space-4);
-}
-
-.recent-item {
-  display: block;
-  color: var(--text);
-}
-
-.cover-placeholder {
-  aspect-ratio: var(--cover-ratio);
-  background-color: var(--bg-raised);
-  background-image: repeating-linear-gradient(
-    135deg,
-    var(--border) 0 1px,
-    transparent 1px 8px
-  );
-  border: 1px solid var(--border);
-  position: relative;
-  margin-block-end: var(--space-2);
-}
-
-.cover-placeholder::before {
-  content: attr(data-label);
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-  background: var(--bg);
-  padding: 1px 4px;
-  z-index: 1;
-}
-
-.recent-title {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  line-height: var(--leading-snug);
-}
-
-.recent-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-top: var(--space-1);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-}
-
-.recent-rating {
-  color: var(--text);
-}
-
-.recent-comment {
-  margin-top: var(--space-1);
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 /* ---- library (accordion rows, click anywhere on the row to expand) ---- */
 
 .library-list {
@@ -1354,24 +1215,24 @@ main[data-page="library"] .fx-layer--frost {
   gap: var(--space-5);
   padding: var(--space-3);
   /* same frame as .notes-row — Library, Projects and Writing rows are
-     one look, driven by the same 文章边框 sliders. Inset shadow rather
+     one look. Inset shadow rather
      than a border so changing its width never reflows anything, with a
      1px transparent border holding the space the real one used to take
      and background-clip keeping the row's own fill from showing through
      that ring as a hairline. */
-  box-shadow: inset 0 0 0 var(--blog-border-w, 2px)
+  box-shadow: inset 0 0 0 2px
     rgb(
-      var(--blog-border-r, 0) var(--blog-border-g, 0) var(--blog-border-b, 0) /
-        var(--blog-border-a, 0.8)
+      0 0 0 /
+        0.8
     );
   border: 1px solid transparent;
-  border-radius: var(--blog-radius, 10px);
+  border-radius: 10px;
   cursor: pointer;
   /* same "Tint" treatment as .notes-row/.home-nav-vertical__link */
   background: linear-gradient(
     180deg,
     rgba(110, 123, 145, 0.1),
-    var(--bg-raised) var(--notes-tint-spread, 35%)
+    var(--bg-raised) 35%
   );
 }
 
@@ -1395,19 +1256,13 @@ main[data-page="library"] .fx-layer--frost {
    sharp. */
 .library-cover {
   flex-shrink: 0;
-  width: var(--library-cover-size, 130px);
-  height: var(--library-cover-size, 130px);
+  width: 130px;
+  height: 130px;
   object-fit: cover;
   object-position: center;
   border: 1px solid var(--border);
 }
 
-
-.library-row .cover-placeholder {
-  flex-shrink: 0;
-  width: var(--library-cover-size, 130px);
-  margin-block-end: 0;
-}
 
 .library-cover-wrap {
   position: relative;
@@ -1449,7 +1304,7 @@ main[data-page="library"] .fx-layer--frost {
    with the glyph drawn centred on it and allowed to spill, so growing
    the heart can't push the row taller and shuffle the tags beside it;
    only its width follows the size, which is what keeps it from
-   overlapping anything horizontally. The two position sliders apply as a
+   overlapping anything horizontally. Its position is a
    gap from the year before it and a nudge off the row's centre line. */
 .library-heart {
   flex-shrink: 0;
@@ -1457,8 +1312,8 @@ main[data-page="library"] .fx-layer--frost {
   align-items: center;
   justify-content: center;
   /* the row it sits on is baseline-aligned; a zero-height box has no
-     useful baseline of its own, so centre it and let the nudge slider
-     place it */
+     useful baseline of its own, so centre it and let the nudge
+     below place it */
   align-self: center;
   width: 25px;
   height: 0;
@@ -1466,7 +1321,7 @@ main[data-page="library"] .fx-layer--frost {
   margin-inline-start: 5px;
   /* the 0.06em nudge centres the glyph's own ink rather than its em box —
      ♥ sits high in the box, so centring the box alone reads as slightly
-     raised. Scales with the heart, and the slider still overrides it. */
+     raised. Scales with the heart. */
   /* slanted to match the italic year beside it. Done with a skew rather
      than font-style: italic — no font ships an italic cut of ♥, so that
      declaration comes out ignored or unevenly synthesised. -11deg is
@@ -1489,8 +1344,7 @@ main[data-page="library"] .fx-layer--frost {
    everything, which is right for a platform name and wrong for a unit.
    Scoped through .library-tags so it outranks .project-tag, which is
    defined later in this file at the same weight. */
-.library-tags .library-tag--hours,
-.library-tags .library-tag--unit {
+.library-tags .library-tag--hours {
   text-transform: none;
 }
 
@@ -1513,17 +1367,17 @@ main[data-page="library"] .fx-layer--frost {
   color: inherit;
   text-align: center;
   cursor: pointer;
-  box-shadow: inset 0 0 0 var(--blog-border-w, 2px)
+  box-shadow: inset 0 0 0 2px
     rgb(
-      var(--blog-border-r, 0) var(--blog-border-g, 0) var(--blog-border-b, 0) /
-        var(--blog-border-a, 0.8)
+      0 0 0 /
+        0.8
     );
   border: 1px solid transparent;
-  border-radius: var(--blog-radius, 10px);
+  border-radius: 10px;
   background: linear-gradient(
     180deg,
     rgba(110, 123, 145, 0.1),
-    var(--bg-raised) var(--notes-tint-spread, 35%)
+    var(--bg-raised) 35%
   );
   background-clip: padding-box;
 }
@@ -1687,23 +1541,23 @@ main[data-page="library"] .fx-layer--frost {
   gap: var(--space-5);
   padding: var(--space-4);
   /* same frame as .notes-row — Library, Projects and Writing rows are
-     one look, driven by the same 文章边框 sliders. Inset shadow rather
+     one look. Inset shadow rather
      than a border so changing its width never reflows anything, with a
      1px transparent border holding the space the real one used to take
      and background-clip keeping the row's own fill from showing through
      that ring as a hairline. */
-  box-shadow: inset 0 0 0 var(--blog-border-w, 2px)
+  box-shadow: inset 0 0 0 2px
     rgb(
-      var(--blog-border-r, 0) var(--blog-border-g, 0) var(--blog-border-b, 0) /
-        var(--blog-border-a, 0.8)
+      0 0 0 /
+        0.8
     );
   border: 1px solid transparent;
-  border-radius: var(--blog-radius, 10px);
+  border-radius: 10px;
   cursor: pointer;
   background: linear-gradient(
     180deg,
     rgba(110, 123, 145, 0.1),
-    var(--bg-raised) var(--notes-tint-spread, 35%)
+    var(--bg-raised) 35%
   );
 }
 
@@ -1779,15 +1633,6 @@ main[data-page="library"] .fx-layer--frost {
 
 /* ---- featured project ---- */
 
-/* desktop-only site — no narrow-viewport fallback, so this is just always
-   the side-by-side layout rather than being gated behind a breakpoint */
-.project-block {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-7);
-}
-
 .project-screenshot {
   border: 1px solid var(--border);
   position: relative;
@@ -1850,11 +1695,6 @@ img.project-screenshot {
   padding: 2px 8px;
 }
 
-.project-desc {
-  color: var(--text-muted);
-  max-width: 42em;
-}
-
 /* ---- latest notes ---- */
 
 .notes-list {
@@ -1875,21 +1715,18 @@ img.project-screenshot {
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-4);
-  /* temporary: R/G/B/opacity/width/radius sliders (see the 文章边框 group
-     in .fx-test) drive the frame — defaults match --border (50 47 44) at
-     2px. Bake in literal values and remove the var()/fallback split once
-     picked. An inset box-shadow, not a border, so changing its width
+  /* An inset box-shadow, not a border, so changing its width
      never reflows anything (see .home-nav-vertical__link for the same
      note). */
-  box-shadow: inset 0 0 0 var(--blog-border-w, 2px)
+  box-shadow: inset 0 0 0 2px
     rgb(
-      var(--blog-border-r, 0) var(--blog-border-g, 0) var(--blog-border-b, 0) /
-        var(--blog-border-a, 0.8)
+      0 0 0 /
+        0.8
     );
   /* holds the 1px the real border used to occupy, so the row's outer
      size still lines up with .notes-expand's own 1px border below it */
   border: 1px solid transparent;
-  border-radius: var(--blog-radius, 10px);
+  border-radius: 10px;
   background: var(--bg-raised);
   cursor: pointer;
 }
@@ -1899,15 +1736,13 @@ img.project-screenshot {
    title turning accent-colored, and the frame is meant to stay put
    through all of it */
 
-/* the "Tint" style option, picked as the permanent look for these two —
-   spread (how far down the tint extends before fading to --bg-raised) is
-   still a temporary slider, remove the var()/fallback split once fixed */
+/* the "Tint" style option, picked as the permanent look for these two */
 .home-nav-vertical__link,
 .notes-row {
   background: linear-gradient(
     180deg,
     rgba(110, 123, 145, 0.1),
-    var(--bg-raised) var(--notes-tint-spread, 35%)
+    var(--bg-raised) 35%
   );
 }
 
@@ -1922,18 +1757,14 @@ img.project-screenshot {
   background-clip: padding-box;
 }
 
-/* temporary: same Tint treatment as above, but with the base color the
-   gradient settles into driven by the 导航栏底色 sliders instead of
-   --bg-raised. Split out from the shared rule so tuning the nav doesn't
-   drag .notes-row along with it. Defaults are --bg-raised's own
-   30/28/26, so this starts out identical. Bake in literal values and
-   remove the var()/fallback split once picked. */
+/* the nav links take the same Tint, but settle into their own darker,
+   see-through base instead of --bg-raised */
 .home-nav-vertical__link {
   background: linear-gradient(
     180deg,
     rgba(110, 123, 145, 0.1),
-    rgb(var(--nav-bg-r, 25) var(--nav-bg-g, 25) var(--nav-bg-b, 25) / var(--nav-bg-a, 0.6))
-      var(--notes-tint-spread, 35%)
+    rgb(25 25 25 / 0.6)
+      35%
   );
 }
 
@@ -2052,19 +1883,14 @@ img.project-screenshot {
   overflow: hidden;
 }
 
-/* temporary: grayscale/brightness/contrast/saturation/hue/sepia sliders
-   (see the 头像滤镜 group in .fx-test) drive this, shared with
-   .notes-micro-thumb img below so both kinds of entry stay in step.
-   Bake in literal values and remove the var()/fallback split once
-   picked. */
+/* one filter for every thumbnail, so both kinds of entry stay in step */
 .notes-row__thumb img,
 .notes-micro-thumb img,
 .library-cover,
-.library-row .cover-placeholder,
 .project-row .project-screenshot {
-  filter: grayscale(var(--avatar-grayscale, 0%)) brightness(var(--avatar-brightness, 80%))
-    contrast(var(--avatar-contrast, 100%)) saturate(var(--avatar-saturate, 100%))
-    hue-rotate(var(--avatar-hue, 0deg)) sepia(var(--avatar-sepia, 0%));
+  filter: grayscale(0%) brightness(80%)
+    contrast(100%) saturate(100%)
+    hue-rotate(0deg) sepia(0%);
 }
 
 .notes-row__thumb img {
@@ -2086,22 +1912,17 @@ img.project-screenshot {
   gap: var(--space-4);
   padding-block: var(--space-3);
   padding-inline: var(--space-4);
-  /* temporary: R/G/B/opacity sliders drive the background, and a second
-     set drives the frame/rounding below (see the 随手记背景 and 随手记边框
-     groups in .fx-test) — defaults are #202020 at 60% opacity with no
-     frame and square corners. Bake in literal values and remove the
-     var()/fallback split once picked. */
   background: rgb(
-    var(--micro-bg-r, 32) var(--micro-bg-g, 32) var(--micro-bg-b, 32) /
-      var(--micro-bg-a, 0.6)
+    32 32 32 /
+      0.6
   );
-  border-radius: var(--micro-radius, 10px);
+  border-radius: 10px;
   /* an inset shadow rather than a border, for the same reason
      .notes-row's frame is one — a border's width is part of the box
      model, so widening it would reflow the row */
-  box-shadow: inset 0 0 0 var(--micro-border-w, 2px)
-    rgb(var(--micro-border-r, 0) var(--micro-border-g, 0) var(--micro-border-b, 0) /
-        var(--micro-border-a, 0.8));
+  box-shadow: inset 0 0 0 2px
+    rgb(0 0 0 /
+        0.8);
 }
 
 /* an entry with no avatar reserves the space one would have taken, so
@@ -2133,8 +1954,7 @@ img.project-screenshot {
 }
 
 /* wraps date + body as one column, separate from the optional thumbnail,
-   so the "avatar" test style can add a thumbnail without having to
-   fight the date's own positioning */
+   so the thumbnail never has to fight the date's own positioning */
 .notes-micro-main {
   display: flex;
   flex-direction: column-reverse;
@@ -2151,27 +1971,6 @@ img.project-screenshot {
   font-size: var(--text-base);
   color: var(--text-muted);
   white-space: nowrap;
-}
-
-/* temporary: compares the default Micro entry width against "Narrow".
-   Remove this whole block (and the button row in notes.astro) once one
-   is picked. */
-.notes-micro-style-test {
-  top: var(--space-3);
-}
-
-/* "Narrow" — actually shrinks the card's own box (not just its inner
-   padding) by twice a .notes-row__thumb's reserved width (70px + gap)
-   and centers what's left, instead of padding the content inward while
-   the card's background/border stay full width */
-#notes-list[data-micro-style="narrow"] .notes-micro-item {
-  width: calc(100% - (2 * (70px + var(--space-4))));
-  margin-inline: auto;
-  /* the width shrink above already insets the right edge by 70px + gap,
-     the same amount .notes-micro-item reserves via padding-inline-end —
-     drop back to the plain row padding here so the date doesn't shift
-     again on top of that and end up moving when this style is toggled */
-  padding-inline-end: var(--space-4);
 }
 
 /* tighter than a full article's .article-body — a couple of sentences
@@ -2217,68 +2016,6 @@ img.project-screenshot {
 }
 
 /* ---- article: note detail page ---- */
-
-.article-header {
-  margin-block-end: var(--space-6);
-}
-
-/* .page-title defaults to --font-mono, which has no CJK coverage — fine
-   for the other inner pages' plain-ASCII titles (Library/Notes/etc.), but
-   an article's title is real CJK prose, so it needs the body font instead */
-.article-header .page-title {
-  font-family: var(--font-body);
-}
-
-.article-back {
-  display: inline-block;
-  margin-block-end: var(--space-4);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.article-back:hover {
-  color: var(--accent);
-}
-
-.article-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-  margin-block-start: var(--space-3);
-}
-
-.article-date {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  letter-spacing: 0.03em;
-}
-
-.article-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.article-tag {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-  padding: 2px 8px;
-}
-
-.article-lede {
-  margin-block-start: var(--space-4);
-  color: var(--text-muted);
-  max-width: 42em;
-}
 
 /* rendered markdown body */
 .article-body {

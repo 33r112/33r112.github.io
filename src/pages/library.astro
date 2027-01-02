@@ -17,6 +17,7 @@ const rendered = await Promise.all(
         id: `library-game-${i}`,
         category: "game",
         Content,
+        day: formatDate(entry),
         ...entry.data,
       };
     })
@@ -32,6 +33,7 @@ const renderedAnimeManga = await Promise.all(
         id: `library-media-${i}`,
         category: "other",
         Content,
+        day: formatDate(entry),
         ...entry.data,
       };
     })
@@ -56,7 +58,7 @@ const categoryFilters = [
   { text: `Other(${categoryCounts.other ?? 0})`, filter: "other" },
 ];
 const libraryStats = {
-  latest: formatDate(newest.date),
+  latest: newest.day,
   title: newest.titleZh || newest.title,
   target: newest.id,
   tab: newest.category,
@@ -109,7 +111,7 @@ const GRID_COLUMNS = 4;
               {item.platform && <span class="project-tag">{item.platform}</span>}
             </div>
           </div>
-          <span class="library-played">{formatDate(item.date)}</span>
+          <span class="library-played">{item.day}</span>
         </a>
         <div class="library-expand" id={item.id} hidden>
           <div class="article-body">
@@ -150,7 +152,7 @@ const GRID_COLUMNS = 4;
             <div class="library-grid-meta">
               <div class="library-grid-meta__head">
                 <span class="library-grid-meta__title">{item.title}</span>
-                <span class="library-grid-meta__date">{formatDate(item.date)}</span>
+                <span class="library-grid-meta__date">{item.day}</span>
               </div>
               <span>
                 {[item.author, `全${item.issue}${issueUnit(item.medium)}`, item.year].filter(Boolean).join(" / ")}

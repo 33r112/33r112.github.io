@@ -1,4 +1,5 @@
 ---
+import { entryDay } from "../utils/formatDate";
 import Layout from '../layouts/Layout.astro';
 import { getCollection, render } from 'astro:content';
 
@@ -15,8 +16,8 @@ const detailEntries = await Promise.all([
   ...posts.map(entry => ({ entry, name: '文章', title: entry.data.title, kind: 'post' })),
   ...games.map(entry => ({ entry, name: '游戏评价', title: entry.data.title, kind: 'review' })),
   ...media.map(entry => ({ entry, name: mediaLabel(entry.data.medium), title: entry.data.titleZh || entry.data.title, kind: 'review' })),
-].filter(({ entry }) => entry.data.date.toISOString().slice(0, 10) >= '2026-08-23')
-  .map(async ({ entry, ...labels }) => ({ ...labels, date: entry.data.date.toISOString().slice(0, 10), ...(await render(entry)) })));
+].filter(({ entry }) => entryDay(entry) >= '2026-08-23')
+  .map(async ({ entry, ...labels }) => ({ ...labels, date: entryDay(entry), ...(await render(entry)) })));
 ---
 
 <Layout title="Calendar — THREAD 33" description="THREAD 33 的个人活动日历。">
@@ -69,7 +70,7 @@ const detailEntries = await Promise.all([
 </Layout>
 
 <script>
-  import { monthDays, tokyoToday, holidaysOn, tasksOn } from '../data/calendar.js';
+  import { monthDays, localToday, holidaysOn, tasksOn } from '../data/calendar.js';
 
   function initCalendar() {
     const root = document.querySelector<HTMLElement>('.calendar');
@@ -77,7 +78,7 @@ const detailEntries = await Promise.all([
     root.dataset.initialized = 'true';
     const grid = root.querySelector<HTMLElement>('[data-calendar-grid]')!;
     const heading = root.querySelector<HTMLElement>('[data-calendar-month]')!;
-    let today = tokyoToday();
+    let today = localToday();
     let [year, month] = today.split('-').map(Number);
     month -= 1;
 
@@ -169,7 +170,7 @@ const detailEntries = await Promise.all([
 
     function render() {
       closeDetail();
-      today = tokyoToday();
+      today = localToday();
       const monthLabel = document.createElement('span');
       monthLabel.textContent = new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month, 1)));
       const yearLabel = document.createElement('span');
@@ -230,7 +231,7 @@ const detailEntries = await Promise.all([
     root.querySelector('[data-calendar-prev]')!.addEventListener('click', () => changeMonth(-1));
     root.querySelector('[data-calendar-next]')!.addEventListener('click', () => changeMonth(1));
     root.querySelector('[data-calendar-today]')!.addEventListener('click', () => {
-      [year, month] = tokyoToday().split('-').map(Number);
+      [year, month] = localToday().split('-').map(Number);
       month -= 1;
       render();
     });

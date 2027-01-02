@@ -35,12 +35,10 @@ export function dateKey(date) {
   return date.toISOString().slice(0, 10);
 }
 
-export function tokyoToday(now = new Date()) {
-  const parts = new Intl.DateTimeFormat('en', {
-    timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit',
-  }).formatToParts(now);
-  const value = (type) => parts.find((part) => part.type === type).value;
-  return `${value('year')}-${value('month')}-${value('day')}`;
+// today by the clock of whichever computer is looking
+export function localToday(now = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
 
 export function monthDays(year, month) {

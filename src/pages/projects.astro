@@ -10,7 +10,7 @@ const rendered = await Promise.all(
   entries.map(async (entry) => {
     const { Content } = await render(entry);
     const id = `project-modal-${entry.id.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
-    const dateDisplay = formatDate(entry.data.date);
+    const dateDisplay = formatDate(entry);
     return { entry, Content, id, dateDisplay };
   })
 );
