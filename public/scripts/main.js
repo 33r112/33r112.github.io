@@ -493,6 +493,24 @@
     });
   }
 
+  /* Long Thoughts start folded; the button under them opens the rest in
+     place and folds it again. Folding from far down would leave the
+     reader somewhere below the entry, so its top comes back into view. */
+  function initThoughtFolds() {
+    document.querySelectorAll("[data-micro-more]").forEach(function (button) {
+      var item = button.closest(".notes-micro-item");
+      var body = item.querySelector(".notes-micro-body");
+      button.addEventListener("click", function () {
+        var open = body.classList.toggle("is-open");
+        button.textContent = open ? "收起 ↑" : "展开全文 ↓";
+        button.setAttribute("aria-expanded", String(open));
+        if (!open && item.getBoundingClientRect().top < 0) {
+          item.scrollIntoView({ block: "start" });
+        }
+      });
+    });
+  }
+
   /* Project rows open their detail as a floating modal instead of
      expanding in place — a native <dialog>, shown with showModal() so
      the browser handles focus-trapping, the ::backdrop and Esc-to-close
@@ -560,6 +578,8 @@
       }
 
       if (trigger && trigger.getAttribute("aria-expanded") !== "true") trigger.click();
+      var more = item.querySelector('[data-micro-more][aria-expanded="false"]');
+      if (more) more.click();
       if (!item.dataset.projectOpen) item.scrollIntoView({ block: "center" });
     });
   }
@@ -806,6 +826,7 @@
     initQuadrantDividerWatch();
     initNotesAccordion();
     initNotesCollapseButtons();
+    initThoughtFolds();
     initProjectModals();
     initLatestLink();
     syncPersistentBackground();

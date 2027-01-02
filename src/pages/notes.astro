@@ -3,6 +3,7 @@ import InnerLayout from "../layouts/InnerLayout.astro";
 import StatsGroup from "../components/StatsGroup.astro";
 import { getCollection, render } from "astro:content";
 import { entryDay, formatDate } from "../utils/formatDate";
+import { foldAfter } from "../utils/foldAfter";
 
 const noteEntries = await getCollection("posts");
 const microEntries = await getCollection("thoughts");
@@ -25,7 +26,8 @@ const rendered = await Promise.all(
     const expandId = `notes-expand-${slug}`;
     const dateDisplay = formatDate(entry);
     const dateAttr = entryDay(entry);
-    return { kind, entry, Content, expandId, dateDisplay, dateAttr };
+    const keep = kind === "micro" ? foldAfter(entry.body ?? "") : null;
+    return { kind, entry, Content, expandId, dateDisplay, dateAttr, keep };
   })
 );
 
@@ -52,12 +54,17 @@ const writingStats = {
   </div>
 
   <div class="notes-list" id="notes-list">
-    {rendered.map(({ kind, entry, Content, expandId, dateDisplay, dateAttr }) =>
+    {rendered.map(({ kind, entry, Content, expandId, dateDisplay, dateAttr, keep }) =>
       kind === "micro" ? (
         <div class="notes-micro-item" id={expandId} data-kind={kind} data-date={dateAttr}>
           <div class="notes-micro-main">
-            <span class="notes-micro-date">{dateDisplay}</span>
-            <div class="notes-micro-body article-body">
+            <div class="notes-micro-foot">
+              {keep !== null && (
+                <button type="button" class="notes-micro-more" aria-expanded="false" data-micro-more>展开全文 ↓</button>
+              )}
+              <span class="notes-micro-date">{dateDisplay}</span>
+            </div>
+            <div class="notes-micro-body article-body" data-keep={keep}>
               <Content />
             </div>
           </div>

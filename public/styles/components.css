@@ -1964,10 +1964,62 @@ img.project-screenshot {
   gap: var(--space-2);
 }
 
-/* column-reverse puts this (first in the markup) at the bottom visually;
-   align-self pins it to the right */
+/* column-reverse puts this (first in the markup) at the bottom visually:
+   the date at the right, and on a long entry the unfold button at the left */
+.notes-micro-foot {
+  display: flex;
+  align-items: baseline;
+}
+
+.notes-micro-more {
+  font: inherit;
+  font-size: var(--text-base);
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.notes-micro-more:hover,
+.notes-micro-more:focus-visible {
+  color: var(--accent);
+}
+
+/* a long entry starts with only its first paragraphs in view; how many is
+   worked out in src/utils/foldAfter.ts. The one after them shows its first
+   two lines fading out, so it's plain that the text goes on. */
+.notes-micro-body[data-keep="0"]:not(.is-open) > :nth-child(n + 2),
+.notes-micro-body[data-keep="1"]:not(.is-open) > :nth-child(n + 3),
+.notes-micro-body[data-keep="2"]:not(.is-open) > :nth-child(n + 4),
+.notes-micro-body[data-keep="3"]:not(.is-open) > :nth-child(n + 5),
+.notes-micro-body[data-keep="4"]:not(.is-open) > :nth-child(n + 6),
+.notes-micro-body[data-keep="5"]:not(.is-open) > :nth-child(n + 7),
+.notes-micro-body[data-keep="6"]:not(.is-open) > :nth-child(n + 8) {
+  display: none;
+}
+
+.notes-micro-body[data-keep="0"]:not(.is-open) > :nth-child(1),
+.notes-micro-body[data-keep="1"]:not(.is-open) > :nth-child(2),
+.notes-micro-body[data-keep="2"]:not(.is-open) > :nth-child(3),
+.notes-micro-body[data-keep="3"]:not(.is-open) > :nth-child(4),
+.notes-micro-body[data-keep="4"]:not(.is-open) > :nth-child(5),
+.notes-micro-body[data-keep="5"]:not(.is-open) > :nth-child(6),
+.notes-micro-body[data-keep="6"]:not(.is-open) > :nth-child(7) {
+  max-height: 2lh;
+  margin-block-end: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(rgb(0 0 0 / 0.75), transparent);
+}
+
+/* too long a first paragraph has nothing above it, so more of it stays */
+.notes-micro-body[data-keep="0"]:not(.is-open) > :first-child {
+  max-height: 6lh;
+  mask-image: linear-gradient(black 60%, transparent);
+}
+
 .notes-micro-date {
-  align-self: flex-end;
+  margin-inline-start: auto;
   font-family: var(--font-mono);
   font-size: var(--text-base);
   color: var(--text-muted);
