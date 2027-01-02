@@ -453,6 +453,8 @@
       var willOpen = expand.hidden;
       expand.hidden = !willOpen;
       trigger.setAttribute("aria-expanded", String(willOpen));
+      if (!willOpen) returnToPost(trigger);
+      shrinkOpenRows();
     }
 
     triggers.forEach(function (trigger) {
@@ -488,10 +490,41 @@
 
         var item = expand.closest(".notes-item, .library-item");
         var trigger = item && item.querySelector("[data-notes-toggle]");
-        if (trigger) trigger.setAttribute("aria-expanded", "false");
+        if (trigger) {
+          trigger.setAttribute("aria-expanded", "false");
+          returnToPost(trigger);
+        }
       });
     });
   }
+
+  /* Closing a Post from far down its text takes thousands of pixels out
+     from above the reader, who would land somewhere in the later entries.
+     If the Post's top is out of sight, it comes back into view. Measured
+     on the whole item, since an open Post's row is sticky and never
+     leaves the window by itself. */
+  function returnToPost(trigger) {
+    var item = trigger.closest(".notes-item");
+    if (item && item.getBoundingClientRect().top < 0) {
+      item.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }
+
+  /* An open Post's row sticks to the top of the window and gets smaller
+     bit by bit over the first stretch of scrolling past it, growing back
+     the same way. --shrink runs from 0 (full size) to 1 (smallest); the
+     sizes themselves are in components.css. */
+  var SHRINK_DISTANCE = 140;
+  function shrinkOpenRows() {
+    document.querySelectorAll('.notes-row[aria-expanded="true"]').forEach(function (row) {
+      var past = -row.parentElement.getBoundingClientRect().top;
+      var shrink = Math.min(Math.max(past / SHRINK_DISTANCE, 0), 1).toFixed(3);
+      if (row.dataset.shrink === shrink) return;
+      row.dataset.shrink = shrink;
+      row.style.setProperty("--shrink", shrink);
+    });
+  }
+  window.addEventListener("scroll", shrinkOpenRows, { passive: true });
 
   /* Long Thoughts start folded; the button under them opens the rest in
      place and folds it again. Folding from far down would leave the
@@ -580,6 +613,9 @@
       if (trigger && trigger.getAttribute("aria-expanded") !== "true") trigger.click();
       var more = item.querySelector('[data-micro-more][aria-expanded="false"]');
       if (more) more.click();
+      // an open Post's row may be stuck to the top of the window, which
+      // would be centered from there instead of from where it belongs
+      if (trigger) returnToPost(trigger);
       if (!item.dataset.projectOpen) item.scrollIntoView({ block: "center" });
     });
   }

@@ -1780,6 +1780,54 @@ img.project-screenshot {
   padding: var(--space-4);
 }
 
+/* room above the row when closing a Post brings it back into view */
+.notes-item {
+  scroll-margin-block-start: var(--space-5);
+}
+
+/* an open Post's row stays at the top of the window while its text is
+   being read, so it can be closed from anywhere. It shrinks along with
+   the scrolling: --shrink goes 0 to 1 (see shrinkOpenRows() in main.js).
+   The margin gives back exactly the height the row loses, so the text
+   below never moves. -1px hides the row's own see-through border. */
+.notes-row[aria-expanded="true"] {
+  --shrink: 0;
+  position: sticky;
+  top: -1px;
+  z-index: 5;
+  padding-block: calc(1rem - 0.5rem * var(--shrink));
+  margin-block-end: calc((1rem + 26px) * var(--shrink));
+  /* turns solid under the see-through tint before any text gets there */
+  background-color: color-mix(
+    in srgb,
+    var(--bg-raised) min(100%, 200% * var(--shrink)),
+    transparent
+  );
+}
+
+.notes-row[aria-expanded="true"] .notes-row__thumb {
+  width: calc(70px - 26px * var(--shrink));
+  height: calc(70px - 26px * var(--shrink));
+}
+
+.notes-row[aria-expanded="true"] .notes-title {
+  font-size: calc(var(--text-lg) + (1.0625rem - var(--text-lg)) * var(--shrink));
+}
+
+.notes-row[aria-expanded="true"] .notes-row__head {
+  line-height: calc(var(--leading-body) - 0.4 * var(--shrink));
+}
+
+.notes-row[aria-expanded="true"] .notes-row__desc {
+  margin-block-start: calc(var(--space-1) * (1 - var(--shrink)));
+  font-size: calc(0.9375rem - 0.125rem * var(--shrink));
+  line-height: calc(var(--leading-body) - 0.3 * var(--shrink));
+}
+
+.notes-row[aria-expanded="true"] .notes-date {
+  font-size: calc(1rem - 0.125rem * var(--shrink));
+}
+
 /* collapse control — absolutely positioned so it never adds to
    .notes-expand's own height/flow; ">>" rotated to point up reads as
    "collapse" the same way the down-triangle on the row reads as
