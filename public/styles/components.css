@@ -454,7 +454,7 @@ main[data-page="library"] .fx-layer--frost {
    through the gap the panel leaves. initKisekiSplit() measures the panel
    and sizes/offsets the halves. */
 .notes-top-banner--kiseki {
-  /* The scene was composed in a 1920px-wide window, and everything below
+  /* The scene was composed in a 2048px-wide window (2560 at 125%), and everything below
      is written so that width reproduces it while other widths scale with
      it. --kbg-end is where the shortest picture runs out (they're sized in
      vw, so that depends on width only). When the window is taller than
@@ -643,11 +643,12 @@ main[data-page="library"] .fx-layer--frost {
 .kbg-half--mid {
   background-image: url("../img/backgrounds/kiseki_bg_mid3.webp");
   background-size: calc(30 * 1vw) auto;
-  /* held against the panel's right edge, so a smaller picture doesn't
-     pull away from it and show its own border (420px in at 1920) */
-  background-position: right 1.25vw top
+  /* 420px in, as composed. 100% is where the picture's right side meets
+     the panel's: in a window too narrow for 420px to get it that far, it
+     moves over to there, so there is never a dark strip beside it */
+  background-position: left max(420px, 100%) top
     calc(
-      136px + -0.365vw -
+      136px + -0.344vw -
         30 * 1vw * 0.394815
     );
   opacity: 0.15;
@@ -657,10 +658,10 @@ main[data-page="library"] .fx-layer--frost {
   background-image: url("../img/backgrounds/kiseki_bg3.webp");
   background-size: calc(60 * 1vw) auto;
   /* a percentage keeps the same part of the picture in view whatever the
-     strip's width (-600px at 1920), and can never leave a gap */
-  background-position: left 84.57% top
+     strip's width (-600px at 2048), and can never leave a gap */
+  background-position: left 84.12% top
     calc(
-      136px + -0.521vw -
+      136px + -0.492vw -
         60 * 1vw * 0.197309
     );
   opacity: 0.4;

@@ -791,3 +791,28 @@
     syncPersistentBackground();
   });
 })();
+
+/* once the page itself is done: fetch the other pages' big titles so they
+   are there the moment you switch, and start keeping pictures in the
+   browser (see /sw.js). Both are extras, so nothing waits for them. */
+function initFastRevisits() {
+  const titles = ["reviews", "projects", "writing"].map(
+    (name) => `${location.origin}/img/headers/${name}.png`
+  );
+  for (const title of titles) new Image().src = title;
+  // not on the local preview, where files change all the time
+  if (!("serviceWorker" in navigator) || location.protocol !== "https:") return;
+  navigator.serviceWorker
+    .register("/sw.js")
+    .then(() => navigator.serviceWorker.ready)
+    .then((registration) => {
+      const keep = performance
+        .getEntriesByType("resource")
+        .map((entry) => entry.name)
+        .filter((name) => /^\/(img|_astro|styles|scripts)\//.test(new URL(name).pathname));
+      registration.active.postMessage({ keep: [...new Set([...titles, ...keep])] });
+    })
+    .catch(() => {});
+}
+if (document.readyState === "complete") initFastRevisits();
+else window.addEventListener("load", initFastRevisits, { once: true });

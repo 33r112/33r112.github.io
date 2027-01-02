@@ -1,4 +1,6 @@
 ---
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { ClientRouter } from "astro:transitions";
 
 export interface Props {
@@ -7,6 +9,11 @@ export interface Props {
 }
 
 const { title, description } = Astro.props;
+
+// adds a short fingerprint to the address, so it changes when the file does
+// and a kept copy (see public/sw.js) can never be an outdated one
+const versioned = (path: string) =>
+  `${path}?v=${createHash("md5").update(readFileSync(`public${path}`)).digest("hex").slice(0, 8)}`;
 ---
 
 <html lang="zh-CN" transition:animate="none">
@@ -18,16 +25,16 @@ const { title, description } = Astro.props;
   <meta name="description" content={description} />
   <link rel="icon" href="/favicon.png" type="image/png" />
 
-  <link rel="stylesheet" href="/styles/tokens.css" />
-  <link rel="stylesheet" href="/styles/base.css" />
-  <link rel="stylesheet" href="/styles/layout.css" />
-  <link rel="stylesheet" href="/styles/components.css" />
+  <link rel="stylesheet" href={versioned("/styles/tokens.css")} />
+  <link rel="stylesheet" href={versioned("/styles/base.css")} />
+  <link rel="stylesheet" href={versioned("/styles/layout.css")} />
+  <link rel="stylesheet" href={versioned("/styles/components.css")} />
 
   <ClientRouter />
 </head>
 <body>
   <slot />
 
-  <script is:inline src="/scripts/main.js"></script>
+  <script is:inline src={versioned("/scripts/main.js")}></script>
 </body>
 </html>

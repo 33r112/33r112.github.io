@@ -69,6 +69,8 @@ const libraryStats = {
 // shared list filtered by category.
 const gameItems = items.filter((item) => item.category === "game");
 const otherItems = items.filter((item) => item.category === "other");
+// the covers already on screen when Reviews opens; the rest wait for scrolling
+const EAGER_COVERS = 8;
 const GRID_COLUMNS = 4;
 
 ---
@@ -80,12 +82,12 @@ const GRID_COLUMNS = 4;
   sidebarStats={libraryStats}
 >
   <div class="page-header">
-    <h1 class="page-title"><img src="/img/headers/reviews.png" alt="Reviews" /></h1>
+    <h1 class="page-title"><img src="/img/headers/reviews.png" alt="Reviews" width="511" height="258" fetchpriority="high" /></h1>
     <StatsGroup items={categoryFilters} filterTarget="#library-list" filterAttr="category" defaultFilter="game" showAll={false} />
   </div>
 
   <div class="library-list" id="library-list">
-    {gameItems.map((item) => (
+    {gameItems.map((item, i) => (
       <div class="library-item" data-category={item.category}>
         <a
           class="library-row bracket-hover"
@@ -95,9 +97,9 @@ const GRID_COLUMNS = 4;
           data-notes-toggle={item.id}
         >
           <div class="library-cover-wrap">
-            <Image class="library-cover" src={item.cover} alt="" height={200} densities={[1, 2]} />
+            <Image class="library-cover" src={item.cover} alt="" height={200} densities={[1, 2]} loading={i < EAGER_COVERS ? "eager" : "lazy"} />
             {item.status === "白金" && (
-              <img class="library-platinum" src="/img/baijin.png" alt="白金" title="白金" />
+              <img class="library-platinum" src="/img/baijin.webp" alt="白金" title="白金" width="108" height="136" />
             )}
           </div>
           <div class="library-row__info">
