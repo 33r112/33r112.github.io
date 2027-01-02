@@ -122,6 +122,11 @@
   opacity: 1;
 }
 
+/* and an open review shows no brackets at all, same as an open Post */
+.library-row[aria-expanded="true"]:hover::after {
+  opacity: 0;
+}
+
 /* ---- decorative background ASCII art (Notes page only) ---- */
 
 /* frames the whole sidebar+content area in a translucent gray panel so
@@ -1780,29 +1785,89 @@ img.project-screenshot {
   padding: var(--space-4);
 }
 
-/* room above the row when closing a Post brings it back into view */
-.notes-item {
+/* room above an entry when closing it brings it back into view */
+.notes-item,
+.notes-micro-item,
+.library-item,
+.library-grid-card {
   scroll-margin-block-start: var(--space-5);
 }
 
-/* an open Post's row stays at the top of the window while its text is
+/* an open Post's or review's row stays at the top of the window while its text is
    being read, so it can be closed from anywhere. It shrinks along with
    the scrolling: --shrink goes 0 to 1 (see shrinkOpenRows() in main.js).
    The margin gives back exactly the height the row loses, so the text
    below never moves. -1px hides the row's own see-through border. */
-.notes-row[aria-expanded="true"] {
+.notes-row[aria-expanded="true"],
+.library-row[aria-expanded="true"] {
   --shrink: 0;
   position: sticky;
   top: -1px;
   z-index: 5;
-  padding-block: calc(1rem - 0.5rem * var(--shrink));
-  margin-block-end: calc((1rem + 26px) * var(--shrink));
   /* turns solid under the see-through tint before any text gets there */
   background-color: color-mix(
     in srgb,
     var(--bg-raised) min(100%, 200% * var(--shrink)),
     transparent
   );
+}
+
+.notes-row[aria-expanded="true"] {
+  padding-block: calc(1rem - 0.5rem * var(--shrink));
+  margin-block-end: calc((1rem + 26px) * var(--shrink));
+}
+
+.library-row[aria-expanded="true"] {
+  padding-block: calc(0.75rem - 0.25rem * var(--shrink));
+  margin-block-end: calc((0.5rem + 82px) * var(--shrink));
+}
+
+.library-row[aria-expanded="true"] .library-cover {
+  width: calc(130px - 82px * var(--shrink));
+  height: calc(130px - 82px * var(--shrink));
+}
+
+.library-row[aria-expanded="true"] .library-platinum {
+  right: calc(-6px + 2px * var(--shrink));
+  bottom: calc(-6px + 2px * var(--shrink));
+  height: calc(34px - 14px * var(--shrink));
+}
+
+.library-row[aria-expanded="true"] .library-title {
+  font-size: calc(var(--text-lg) + (1.0625rem - var(--text-lg)) * var(--shrink));
+}
+
+.library-row[aria-expanded="true"] .library-row__head {
+  line-height: calc(var(--leading-body) - 0.4 * var(--shrink));
+}
+
+.library-row[aria-expanded="true"] .library-year,
+.library-row[aria-expanded="true"] .library-played {
+  font-size: calc(1rem - 0.125rem * var(--shrink));
+}
+
+.library-row[aria-expanded="true"] .library-heart {
+  width: calc(25px - 6px * var(--shrink));
+  font-size: calc(25px - 6px * var(--shrink));
+}
+
+.library-row[aria-expanded="true"] .library-tags {
+  margin-block-start: calc(var(--space-1) * (1 - 0.5 * var(--shrink)));
+}
+
+.library-row[aria-expanded="true"] .project-tag {
+  font-size: calc(var(--text-xs) - 0.0625rem * var(--shrink));
+  line-height: calc(var(--leading-body) - 0.4 * var(--shrink));
+  padding-block: calc(2px - 1px * var(--shrink));
+  /* the frame fades out on the way down, and the text moves over to sit
+     under the title where the frame's edge used to be */
+  padding-inline: calc(8px * (1 - var(--shrink)));
+  border-color: color-mix(in srgb, var(--accent) calc(100% * (1 - var(--shrink))), transparent);
+  margin-inline-start: calc(-1px * var(--shrink));
+}
+
+.library-row[aria-expanded="true"] .library-played {
+  bottom: calc(0.75rem - 0.25rem * var(--shrink));
 }
 
 .notes-row[aria-expanded="true"] .notes-row__thumb {
@@ -2029,6 +2094,13 @@ img.project-screenshot {
   cursor: pointer;
 }
 
+/* the whole box of a folded entry opens it, so the button lights up from
+   anywhere in there */
+.notes-micro-item:has(.notes-micro-body[data-keep]:not(.is-open)) {
+  cursor: pointer;
+}
+
+.notes-micro-item:has(.notes-micro-body[data-keep]:not(.is-open)):hover .notes-micro-more,
 .notes-micro-more:hover,
 .notes-micro-more:focus-visible {
   color: var(--accent);

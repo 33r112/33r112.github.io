@@ -373,11 +373,13 @@
     }
 
     function closeSlot(slot, cardsInRow) {
+      var openId = slot.dataset.openId;
       slot.hidden = true;
       slot.dataset.openId = "";
       slot.querySelector(".library-grid-slot-content").innerHTML = "";
       cardsInRow.forEach(function (c) {
         c.setAttribute("aria-expanded", "false");
+        if (c.dataset.gridCard === openId) returnToEntry(c);
       });
     }
 
@@ -453,7 +455,7 @@
       var willOpen = expand.hidden;
       expand.hidden = !willOpen;
       trigger.setAttribute("aria-expanded", String(willOpen));
-      if (!willOpen) returnToPost(trigger);
+      if (!willOpen) returnToEntry(trigger.closest(".notes-item, .library-item"));
       shrinkOpenRows();
     }
 
@@ -490,33 +492,30 @@
 
         var item = expand.closest(".notes-item, .library-item");
         var trigger = item && item.querySelector("[data-notes-toggle]");
-        if (trigger) {
-          trigger.setAttribute("aria-expanded", "false");
-          returnToPost(trigger);
-        }
+        if (trigger) trigger.setAttribute("aria-expanded", "false");
+        returnToEntry(item);
       });
     });
   }
 
-  /* Closing a Post from far down its text takes thousands of pixels out
-     from above the reader, who would land somewhere in the later entries.
-     If the Post's top is out of sight, it comes back into view. Measured
-     on the whole item, since an open Post's row is sticky and never
-     leaves the window by itself. */
-  function returnToPost(trigger) {
-    var item = trigger.closest(".notes-item");
-    if (item && item.getBoundingClientRect().top < 0) {
-      item.scrollIntoView({ block: "start", behavior: "instant" });
+  /* Closing a long text from far down takes thousands of pixels out from
+     above the reader, who would land somewhere in the later entries. If
+     the entry's top is out of sight, it comes back into view. Takes the
+     whole entry rather than its row, since an open row is sticky
+     and never leaves the window by itself. */
+  function returnToEntry(entry) {
+    if (entry && entry.getBoundingClientRect().top < 0) {
+      entry.scrollIntoView({ block: "start", behavior: "instant" });
     }
   }
 
-  /* An open Post's row sticks to the top of the window and gets smaller
+  /* An open Post's or review's row sticks to the top of the window and gets smaller
      bit by bit over the first stretch of scrolling past it, growing back
      the same way. --shrink runs from 0 (full size) to 1 (smallest); the
      sizes themselves are in components.css. */
   var SHRINK_DISTANCE = 140;
   function shrinkOpenRows() {
-    document.querySelectorAll('.notes-row[aria-expanded="true"]').forEach(function (row) {
+    document.querySelectorAll('[data-notes-toggle][aria-expanded="true"]').forEach(function (row) {
       var past = -row.parentElement.getBoundingClientRect().top;
       var shrink = Math.min(Math.max(past / SHRINK_DISTANCE, 0), 1).toFixed(3);
       if (row.dataset.shrink === shrink) return;
@@ -537,9 +536,15 @@
         var open = body.classList.toggle("is-open");
         button.textContent = open ? "收起 ↑" : "展开全文 ↓";
         button.setAttribute("aria-expanded", String(open));
-        if (!open && item.getBoundingClientRect().top < 0) {
-          item.scrollIntoView({ block: "start" });
-        }
+        if (!open) returnToEntry(item);
+      });
+      // a folded entry opens from anywhere in its box. Only the button
+      // folds it again: a stray click while reading shouldn't
+      item.addEventListener("click", function (event) {
+        if (body.classList.contains("is-open")) return;
+        if (event.target.closest("a, button")) return;
+        if (!window.getSelection().isCollapsed) return;
+        button.click();
       });
     });
   }
@@ -613,9 +618,9 @@
       if (trigger && trigger.getAttribute("aria-expanded") !== "true") trigger.click();
       var more = item.querySelector('[data-micro-more][aria-expanded="false"]');
       if (more) more.click();
-      // an open Post's row may be stuck to the top of the window, which
+      // an open row may be stuck to the top of the window, which
       // would be centered from there instead of from where it belongs
-      if (trigger) returnToPost(trigger);
+      if (trigger) returnToEntry(trigger.closest(".notes-item, .library-item"));
       if (!item.dataset.projectOpen) item.scrollIntoView({ block: "center" });
     });
   }
