@@ -1437,18 +1437,63 @@ main[data-page="library"] .fx-layer--frost {
   border-bottom: 8px solid var(--bg-raised);
 }
 
+/* the panel's heading. Sticks to the top of the window and shrinks with
+   the scrolling like an open review's row (see shrinkOpenRows() and
+   measureGridHeading() in main.js), ending up the same 66px tall. It
+   spans the panel edge to edge so the text passes fully behind it, and
+   the margin below gives back whatever height it loses. */
 .library-grid-meta {
+  --shrink: 0;
+  --lost: calc((var(--full-height, 66px) - 66px) * var(--shrink));
+  position: sticky;
+  top: -1px;
+  z-index: 5;
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  align-items: center;
+  height: calc(var(--full-height, auto) - var(--lost));
+  margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-4))
+    calc(var(--space-4) - 1px + var(--lost));
+  padding: calc(1rem - 1px - 0.5rem * var(--shrink)) calc(var(--space-4) - 1px)
+    calc(0.5rem * var(--shrink));
+  border: 1px solid transparent;
+  border-radius: calc(10px * var(--shrink));
+  background: linear-gradient(
+      180deg,
+      rgb(110 123 145 / calc(0.1 * var(--shrink))),
+      transparent 35%
+    )
+    var(--bg-raised);
+  background-clip: padding-box;
+  box-shadow: inset 0 0 0 2px rgb(0 0 0 / calc(0.8 * var(--shrink)));
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   color: var(--text-muted);
+  cursor: pointer;
+}
+
+/* not there at first, since the card right above shows it; comes in as
+   that card scrolls away */
+.library-grid-meta__cover {
+  flex-shrink: 0;
+  width: calc(34px * var(--shrink));
+  height: 48px;
+  margin-block: -24px;
+  margin-inline-end: calc(var(--space-4) * var(--shrink));
+  object-fit: cover;
+  opacity: var(--shrink);
+}
+
+.library-grid-meta__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space-2) * (1 - var(--shrink)));
+  line-height: calc(var(--leading-body) - 0.3 * var(--shrink));
 }
 
 .library-grid-meta__head {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: var(--space-3);
@@ -1460,15 +1505,23 @@ main[data-page="library"] .fx-layer--frost {
 
 .library-grid-meta__title {
   font-family: var(--font-body);
-  font-size: 1.75rem;
+  font-size: calc(1.75rem - 0.6875rem * var(--shrink));
   font-weight: 500;
   color: var(--text);
+  /* a title long enough for two lines comes down to its first */
+  max-height: calc(1lh + 200px * (1 - var(--shrink)));
+  overflow: hidden;
 }
 
+.library-grid-meta:hover .library-grid-meta__title {
+  color: var(--accent);
+}
+
+/* the heading's own margin is the gap above */
 .library-grid-divider {
   border: none;
   border-top: 1px solid var(--border);
-  margin-block: var(--space-4);
+  margin-block: 0 var(--space-4);
 }
 
 /* only on a review whose status is 白金 — pinned to the cover's

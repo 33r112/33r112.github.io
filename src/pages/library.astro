@@ -151,14 +151,17 @@ const GRID_COLUMNS = 4;
             <span class="library-grid-title">{item.titleZh || item.title}</span>
           </button>
           <template data-grid-detail={item.id}>
-            <div class="library-grid-meta">
-              <div class="library-grid-meta__head">
-                <span class="library-grid-meta__title">{item.title}</span>
-                <span class="library-grid-meta__date">{item.day}</span>
+            <div class="library-grid-meta" title="收起">
+              <Image class="library-grid-meta__cover" src={item.cover} alt="" height={200} densities={[1, 2]} />
+              <div class="library-grid-meta__text">
+                <div class="library-grid-meta__head">
+                  <span class="library-grid-meta__title">{item.title}</span>
+                  <span class="library-grid-meta__date">{item.day}</span>
+                </div>
+                <span>
+                  {[item.author, `全${item.issue}${issueUnit(item.medium)}`, item.year].filter(Boolean).join(" / ")}
+                </span>
               </div>
-              <span>
-                {[item.author, `全${item.issue}${issueUnit(item.medium)}`, item.year].filter(Boolean).join(" / ")}
-              </span>
             </div>
             <hr class="library-grid-divider" />
             <div class="article-body">

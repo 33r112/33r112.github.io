@@ -412,6 +412,17 @@
           "--arrow-left",
           cardRect.left - slotRect.left + cardRect.width / 2 + "px"
         );
+
+        // the panel's own heading works like an open review's row: it
+        // sticks, shrinks, and closes the panel
+        var heading = content.querySelector(".library-grid-meta");
+        if (heading) {
+          measureGridHeading(heading);
+          heading.addEventListener("click", function () {
+            closeSlot(slot, siblings);
+          });
+          shrinkOpenRows();
+        }
       });
     });
 
@@ -515,8 +526,10 @@
      sizes themselves are in components.css. */
   var SHRINK_DISTANCE = 140;
   function shrinkOpenRows() {
-    document.querySelectorAll('[data-notes-toggle][aria-expanded="true"]').forEach(function (row) {
-      var past = -row.parentElement.getBoundingClientRect().top;
+    var open = '[data-notes-toggle][aria-expanded="true"], .library-grid-slot:not([hidden]) .library-grid-meta';
+    document.querySelectorAll(open).forEach(function (row) {
+      var entry = row.closest(".library-grid-slot") || row.parentElement;
+      var past = -entry.getBoundingClientRect().top;
       var shrink = Math.min(Math.max(past / SHRINK_DISTANCE, 0), 1).toFixed(3);
       if (row.dataset.shrink === shrink) return;
       row.dataset.shrink = shrink;
@@ -524,6 +537,17 @@
     });
   }
   window.addEventListener("scroll", shrinkOpenRows, { passive: true });
+
+  /* A heading in the Other grid can take one line or two, so its full
+     height is measured rather than known; components.css shrinks it from
+     there. */
+  function measureGridHeading(heading) {
+    heading.style.removeProperty("--full-height");
+    var shrink = heading.style.getPropertyValue("--shrink");
+    heading.style.setProperty("--shrink", "0");
+    heading.style.setProperty("--full-height", heading.offsetHeight + "px");
+    heading.style.setProperty("--shrink", shrink || "0");
+  }
 
   /* Long Thoughts start folded; the button under them opens the rest in
      place and folds it again. Folding from far down would leave the
@@ -848,6 +872,7 @@
       initQuadrantDividers();
       initKisekiSplit();
       initCharBgAnchor();
+      document.querySelectorAll(".library-grid-slot .library-grid-meta").forEach(measureGridHeading);
     }, 100);
   });
 
